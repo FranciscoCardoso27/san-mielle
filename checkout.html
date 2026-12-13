@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F7F4EE">
+<title>Finalizar compra — San' Mielle</title>
+<link rel="icon" href="assets/abelha.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Montserrat:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F7F4EE;--white:#FFF;--line:#E5DFD3;--gold:#C8A96A;--gold2:#DFC286;--ink:#14110E;--soft:#6b6255;--err:#a4372a;
+  --display:'Cormorant Garamond',Georgia,serif;--body:'Montserrat',system-ui,sans-serif}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font:400 14px/1.6 var(--body);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.demo{background:var(--ink);color:var(--gold2);text-align:center;font-size:.74rem;padding:8px 16px}
+header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;padding:16px clamp(16px,4vw,56px);background:var(--white);border-bottom:1px solid var(--line)}
+.back{font-size:.78rem;color:var(--soft)}
+.back:hover{color:var(--ink)}
+.brand{display:flex;flex-direction:column;align-items:center;gap:4px;font:600 1.05rem/1 var(--display);letter-spacing:.14em;white-space:nowrap}
+.brand img{width:34px;filter:brightness(.75)}
+.secure{justify-self:end;display:flex;align-items:center;gap:8px;font-size:.72rem;color:var(--soft);text-align:right}
+.secure svg{width:18px;height:18px;flex:none;stroke:var(--gold);fill:none;stroke-width:1.6}
+main{max-width:1180px;margin:auto;padding:32px clamp(14px,3vw,32px) 60px;display:grid;grid-template-columns:minmax(0,65fr) minmax(0,35fr);gap:24px;align-items:start}
+.box{background:var(--white);border:1px solid var(--line);border-radius:6px;padding:clamp(18px,3vw,32px);margin-bottom:18px}
+h1,h2{font-family:var(--display);font-weight:600;line-height:1.2}
+h2{font-size:1.5rem;display:flex;align-items:center;gap:12px;margin-bottom:22px}
+h2 b{width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--gold2);display:grid;place-items:center;font:500 .8rem var(--body);flex:none}
+.fields{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.f{grid-column:span 6;display:flex;flex-direction:column;gap:5px;font-size:.75rem;color:var(--soft)}
+.s2{grid-column:span 2}.s3{grid-column:span 3}.s4{grid-column:span 4}
+input,select{width:100%;height:46px;border:1px solid var(--line);border-radius:4px;background:var(--white);padding:0 13px;font-size:16px;color:var(--ink)}
+input:focus,select:focus{border-color:var(--gold);outline:0;box-shadow:0 0 0 3px rgba(200,169,106,.2)}
+[aria-invalid="true"]{border-color:var(--err)}
+.msg{color:var(--err);font-size:.72rem;min-height:0}
+.hint{font-size:.76rem;color:var(--soft);margin-top:8px}
+.ship{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.opt{border:1px solid var(--line);border-radius:4px;padding:14px;display:flex;gap:10px;cursor:pointer;align-items:flex-start}
+.opt input,.check input{width:18px;height:18px;accent-color:var(--ink);flex:none;margin-top:2px}
+.opt:has(input:checked){border-color:var(--gold);background:#fcf9f2}
+.opt:has(input:disabled){opacity:.45;cursor:not-allowed}
+.opt small{display:block;color:var(--soft)}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:20px}
+.tabs button{border:1px solid var(--line);border-radius:4px;padding:12px 6px;font-size:.8rem;font-weight:500}
+.tabs button small{display:block;font-weight:400;color:var(--soft);font-size:.66rem}
+.tabs button[aria-selected="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.pix{display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center}
+.qr{width:150px;height:150px;border:1px solid var(--line);padding:8px;position:relative}
+.qr svg{width:100%;height:100%;fill:var(--ink)}
+.qr span{position:absolute;inset:auto 0 50%;transform:translateY(50%) rotate(-18deg);background:var(--gold);color:var(--ink);font-size:.62rem;font-weight:700;letter-spacing:.2em;text-align:center;padding:3px}
+.code{font:12px/1.6 ui-monospace,Consolas,monospace;background:var(--paper);border:1px dashed var(--line);border-radius:4px;padding:10px;word-break:break-all;margin:8px 0}
+.ghost{border:1px solid var(--ink);border-radius:4px;padding:9px 16px;font-size:.76rem;font-weight:500}
+.ghost:hover{background:var(--ink);color:var(--paper)}
+.timer{font-variant-numeric:tabular-nums;font-weight:700}
+.bump{border:2px dashed var(--gold);background:#fcf8ee;border-radius:6px;padding:18px;margin-bottom:18px}
+.check{display:flex;gap:12px;align-items:flex-start;cursor:pointer}
+.bump select{margin-top:12px;height:40px;font-size:14px}
+.age{margin-bottom:16px;font-size:.82rem}
+.go{width:100%;background:var(--gold);color:var(--ink);font-weight:700;letter-spacing:.12em;border-radius:4px;padding:19px;font-size:.92rem;transition:background .3s}
+.go:hover{background:var(--gold2)}
+.alt{display:block;text-align:center;margin-top:16px;font-size:.78rem;color:var(--soft)}
+.alt u{text-underline-offset:3px}
+aside{position:sticky;top:16px}
+.item{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.item img{width:44px;height:74px;object-fit:contain;object-position:bottom}
+.item strong{display:block;font:600 1.02rem/1.2 var(--display)}
+.item small{color:var(--soft);font-size:.72rem}
+.item.zero{opacity:.55}
+.qty{display:flex;align-items:center;border:1px solid var(--line);border-radius:30px}
+.qty button{width:30px;height:30px;font-size:1rem}
+.qty button:disabled{opacity:.3;cursor:default}
+.qty output{min-width:22px;text-align:center;font-weight:500;font-size:.82rem}
+.coupon{display:flex;gap:8px;margin:18px 0 6px}
+.coupon input{height:40px;font-size:14px;text-transform:uppercase}
+.row{display:flex;justify-content:space-between;gap:12px;padding:4px 0;font-size:.84rem;color:var(--soft)}
+.row.off{color:#3f6b35}
+.row.total{border-top:1px solid var(--line);margin-top:10px;padding-top:14px;color:var(--ink);font-weight:700;font-size:1.2rem}
+.seals{list-style:none;font-size:.74rem;color:var(--soft);padding:0 6px}
+.seals li{padding:6px 0}
+.seals li::before{content:"✦";color:var(--gold);margin-right:10px}
+#success{max-width:620px;margin:40px auto 60px;padding:0 14px;text-align:center}
+#success h1{font-size:2.6rem;margin:10px 0}
+#success .box{text-align:left}
+.badge{width:64px;height:64px;border-radius:50%;border:1px solid var(--gold);display:grid;place-items:center;margin:auto;color:var(--gold);font-size:1.8rem}
+@media (max-width:860px){
+  main{grid-template-columns:minmax(0,1fr)}
+  aside{position:static;order:-1}
+}
+@media (max-width:600px){
+  header{grid-template-columns:1fr auto 1fr}
+  .secure span{display:none}
+  .s2,.s3,.s4{grid-column:span 6}
+  .ship{grid-template-columns:1fr}
+  .pix{grid-template-columns:1fr;justify-items:center;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<div class="demo">Demonstração: nenhum pagamento é processado e nenhum pedido é registrado. Não informe dados reais de cartão.</div>
+<header>
+  <a class="back" href="index.html#shop">← Voltar para a loja</a>
+  <a class="brand" href="index.html"><img src="assets/abelha.png" alt="">SAN’ MIELLE</a>
+  <div class="secure"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="1"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Compra 100% Segura • Ambiente Criptografado</span></div>
+</header>
+
+<main id="checkout">
+  <form id="form" novalidate autocomplete="on">
+    <section class="box">
+      <h2><b>1</b>Dados pessoais</h2>
+      <div class="fields">
+        <label class="f">Nome completo<input name="nome" autocomplete="name" required></label>
+        <label class="f s3">E-mail<input name="email" type="email" autocomplete="email" required></label>
+        <label class="f s3">CPF ou CNPJ<input name="doc" inputmode="numeric" data-mask="doc" required></label>
+        <label class="f s3">WhatsApp / Celular<input name="fone" inputmode="tel" autocomplete="tel-national" data-mask="fone" placeholder="(00) 00000-0000" required></label>
+      </div>
+    </section>
+
+    <section class="box">
+      <h2><b>2</b>Endereço de entrega</h2>
+      <div class="fields">
+        <label class="f s2">CEP<input name="cep" inputmode="numeric" autocomplete="postal-code" data-mask="cep" placeholder="00000-000" required></label>
+        <p class="f s4 hint" id="cepStatus" aria-live="polite">Digite o CEP para preencher o endereço.</p>
+        <label class="f s4">Rua / Avenida<input name="rua" autocomplete="address-line1" required></label>
+        <label class="f s2">Número<input name="numero" required></label>
+        <label class="f s3">Complemento (opcional)<input name="compl"></label>
+        <label class="f s3">Bairro<input name="bairro" required></label>
+        <label class="f s4">Cidade<input name="cidade" autocomplete="address-level2" required></label>
+        <label class="f s2">Estado<select name="uf" autocomplete="address-level1" required></select></label>
+      </div>
+      <div class="ship" id="ship" role="radiogroup" aria-label="Frete"></div>
+    </section>
+
+    <section class="box">
+      <h2><b>3</b>Pagamento</h2>
+      <div class="tabs" role="tablist">
+        <button type="button" role="tab" data-pay="pix" aria-selected="true">PIX<small id="pixTag"></small></button>
+        <button type="button" role="tab" data-pay="cartao" aria-selected="false">Cartão<small>até 6x</small></button>
+        <button type="button" role="tab" data-pay="boleto" aria-selected="false">Boleto<small>compensação em dias úteis</small></button>
+      </div>
+
+      <div data-panel="pix" class="pix">
+        <div class="qr"><div id="qr"></div><span>EXEMPLO</span></div>
+        <div style="min-width:0;width:100%">
+          <p>PIX Copia e Cola (exemplo, não pagável):</p>
+          <p class="code" id="pixCode"></p>
+          <button type="button" class="ghost" data-copy="pixCode">Copiar código</button>
+          <p class="hint">Este código expira em <span class="timer" id="timer">15:00</span> <button type="button" id="renew" hidden><u>Gerar novo</u></button></p>
+        </div>
+      </div>
+
+      <div data-panel="cartao" hidden>
+        <p class="hint" style="margin:0 0 14px">Nesta demonstração só são aceitos cartões de teste. <button type="button" class="ghost" id="testCard">Preencher cartão de teste</button></p>
+        <div class="fields">
+          <label class="f">Número do cartão<input name="cc" inputmode="numeric" autocomplete="off" data-mask="cc" placeholder="0000 0000 0000 0000" required></label>
+          <label class="f">Nome impresso no cartão<input name="ccnome" autocomplete="off" required></label>
+          <label class="f s3">Validade<input name="val" inputmode="numeric" autocomplete="off" data-mask="val" placeholder="MM/AA" required></label>
+          <label class="f s3">CVV<input name="cvv" inputmode="numeric" autocomplete="off" data-mask="cvv" required></label>
+          <label class="f">Parcelamento<select name="parcelas" id="parcelas"></select></label>
+        </div>
+      </div>
+
+      <div data-panel="boleto" hidden>
+        <p>A linha digitável é gerada ao concluir o pedido. A compensação leva até <strong>3 dias úteis</strong> e o envio começa após a confirmação.</p>
+      </div>
+    </section>
+
+    <div class="bump">
+      <label class="check"><input type="checkbox" id="bump"><span><strong id="bumpText"></strong><br><span class="hint">Oferta exclusiva deste pedido.</span></span></label>
+      <select id="bumpLine" aria-label="Rótulo da garrafa adicional">
+        <option value="suave-275">Hidromel Suave 275 ml</option>
+        <option value="carvalho-275">Carvalho Francês 275 ml</option>
+      </select>
+    </div>
+
+    <label class="check age"><input type="checkbox" name="idade" required><span>Confirmo que tenho 18 anos ou mais.</span></label>
+    <p class="msg" id="formMsg" role="alert"></p>
+    <button class="go" type="submit">CONCLUIR PEDIDO AGORA</button>
+    <a class="alt" id="waAlt" target="_blank" rel="noopener noreferrer">Prefere fechar com um especialista? <u>Finalizar via WhatsApp</u></a>
+  </form>
+
+  <aside>
+    <div class="box">
+      <h2>Resumo do pedido</h2>
+      <div id="items"></div>
+      <div class="coupon"><input id="coupon" placeholder="Cupom de desconto" aria-label="Cupom de desconto"><button type="button" class="ghost" id="apply">Aplicar</button></div>
+      <p class="hint" id="couponMsg" aria-live="polite"></p>
+      <div id="totals" aria-live="polite"></div>
+    </div>
+    <ul class="seals">
+      <li>Garantia de Satisfação</li>
+      <li>Produção Artesanal Certificada</li>
+      <li>Proibido para menores de 18 anos</li>
+    </ul>
+  </aside>
+</main>
+
+<div id="success" hidden></div>
+
+<script>
+/* =====================================================================
+   EDITE AQUI — preços em reais (use ponto nos centavos).
+   ATENÇÃO: os valores abaixo são PROVISÓRIOS; troque pelos preços reais.
+   ===================================================================== */
+const CATALOG_PRODUCTS = {
+  'carvalho-500': { name: 'Carvalho Francês 500 ml',  price: 89.90, img: 'assets/carvalho-500.webp' },
+  'carvalho-275': { name: 'Carvalho Francês 275 ml',  price: 54.90, img: 'assets/carvalho-275.webp' },
+  'suave-500':    { name: 'Hidromel Suave 500 ml',    price: 79.90, img: 'assets/suave-500.webp' },
+  'suave-275':    { name: 'Hidromel Suave 275 ml',    price: 49.90, img: 'assets/suave-275.webp' }
+};
+const CONFIG = {
+  whatsapp: '5575991711509',
+  bumpPrice: 45,                               // oferta complementar (275 ml)
+  pixDiscount: 0.05,
+  coupons: { DEUSES10: 0.10 },                 // código: percentual
+  shipping: { expressa: { label: 'Entrega Expressa Salvador / Região', eta: '1 a 2 dias úteis', price: 19.90 },
+              nacional: { label: 'Envio Nacional', eta: '5 a 12 dias úteis', price: 39.90 } },
+  expressCities: ['salvador','lauro de freitas','camaçari','simões filho','candeias','dias d\'ávila','madre de deus','vera cruz','itaparica','são francisco do conde','mata de são joão','pojuca','são sebastião do passé'],
+  maxInstallments: 6,
+  pixMinutes: 15
+};
+/* Checkout de demonstração: nada é enviado a um servidor. Para vender de verdade,
+   conecte um gateway (ex.: Mercado Pago, Pagar.me), que processa o cartão e gera
+   PIX e boleto reais. Nunca processe dados de cartão direto nesta página. */
+const TEST_CARDS = ['4111111111111111', '5555555555554444'];
+
+const CART_KEY = 'sanmielle_cart';
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const brl = v => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+const digits = v => v.replace(/\D/g, '');
+const form = $('#form');
+const el = form.elements;
+
+function readCart(){
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem(CART_KEY)) || {}; } catch {}
+  return Object.fromEntries(Object.keys(CATALOG_PRODUCTS).map(id => [id, Math.min(99, Math.max(0, parseInt(saved[id], 10) || 0))]));
+}
+let cart = readCart(), coupon = null, pay = 'pix', ship = 'nacional';
+const saveCart = () => { try { localStorage.setItem(CART_KEY, JSON.stringify(cart)); } catch {} };
+
+/* ---------- Cálculo (em centavos, para não acumular erro) ---------- */
+function calc(){
+  const cents = v => Math.round(v * 100);
+  const lines = Object.entries(cart).filter(([, q]) => q > 0)
+    .map(([id, q]) => ({ name: CATALOG_PRODUCTS[id].name, qty: q, total: cents(CATALOG_PRODUCTS[id].price) * q }));
+  if ($('#bump').checked && lines.length)
+    lines.push({ name: CATALOG_PRODUCTS[$('#bumpLine').value].name + ' (oferta)', qty: 1, total: cents(CONFIG.bumpPrice) });
+  const sub = lines.reduce((s, l) => s + l.total, 0);
+  const couponOff = coupon ? Math.round(sub * CONFIG.coupons[coupon]) : 0;
+  const pixOff = pay === 'pix' ? Math.round((sub - couponOff) * CONFIG.pixDiscount) : 0;
+  const freight = lines.length ? cents(CONFIG.shipping[ship].price) : 0;
+  return { lines, sub, couponOff, pixOff, freight, total: sub - couponOff - pixOff + freight };
+}
+const money = c => brl(c / 100);
+const itemsText = t => t.lines.map(l => `• ${l.qty}x ${l.name}`).join('\n');
+const waLink = text => `https://api.whatsapp.com/send?phone=${CONFIG.whatsapp}&text=${encodeURIComponent(text)}`;
+
+/* ---------- Resumo ---------- */
+$('#items').innerHTML = Object.entries(CATALOG_PRODUCTS).map(([id, p]) => `
+  <div class="item" data-id="${id}">
+    <img src="${p.img}" alt="">
+    <div><strong>${p.name}</strong><small>${brl(p.price)}</small></div>
+    <div class="qty"><button type="button" data-d="-1" aria-label="Remover ${p.name}">−</button><output></output><button type="button" data-d="1" aria-label="Adicionar ${p.name}">+</button></div>
+  </div>`).join('');
+
+$('#items').addEventListener('click', e => {
+  const b = e.target.closest('[data-d]');
+  if (!b) return;
+  const id = b.closest('.item').dataset.id;
+  cart[id] = Math.min(99, Math.max(0, cart[id] + Number(b.dataset.d)));
+  saveCart(); render();
+});
+
+function render(){
+  $$('.item').forEach(row => {
+    const q = cart[row.dataset.id];
+    $('output', row).textContent = q;
+    $('[data-d="-1"]', row).disabled = !q;
+    row.classList.toggle('zero', !q);
+  });
+  const t = calc();
+  $('#totals').innerHTML = `
+    <div class="row"><span>Subtotal</span><span>${money(t.sub)}</span></div>
+    ${t.couponOff ? `<div class="row off"><span>Cupom ${coupon}</span><span>− ${money(t.couponOff)}</span></div>` : ''}
+    ${t.pixOff ? `<div class="row off"><span>Desconto PIX</span><span>− ${money(t.pixOff)}</span></div>` : ''}
+    <div class="row"><span>Frete</span><span>${money(t.freight)}</span></div>
+    <div class="row total"><span>Total</span><span id="total">${money(t.total)}</span></div>`;
+  const sel = $('#parcelas'), n = sel.value || 1;
+  sel.innerHTML = Array.from({ length: CONFIG.maxInstallments }, (_, i) =>
+    `<option value="${i + 1}">${i + 1}x de ${money(Math.round(t.total / (i + 1)))} sem juros</option>`).join('');
+  sel.value = n;
+  $('#pixCode').textContent = `SANMIELLE-DEMO-PIX-NAO-PAGAR-${t.total}-${pixId}`;
+  $('#waAlt').href = waLink(t.lines.length
+    ? `Olá, San' Mielle! Quero finalizar este pedido:\n${itemsText(t)}\nTotal estimado no site: ${money(t.total)}`
+    : `Olá, San' Mielle! Quero fazer um pedido.`);
+}
+
+$('#apply').addEventListener('click', () => {
+  const code = $('#coupon').value.trim().toUpperCase();
+  coupon = Object.hasOwn(CONFIG.coupons, code) ? code : null;
+  $('#couponMsg').textContent = coupon ? `Cupom aplicado: ${CONFIG.coupons[code] * 100}% de desconto.` : code ? 'Cupom inválido.' : '';
+  render();
+});
+$('#coupon').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); $('#apply').click(); } });
+$('#bump').addEventListener('change', render);
+$('#bumpLine').addEventListener('change', render);
+$('#bumpText').textContent = `Adicione uma garrafa de 275 ml para degustação ou presente por apenas ${brl(CONFIG.bumpPrice)}`;
+$('#pixTag').textContent = `${CONFIG.pixDiscount * 100}% de desconto`;
+
+/* ---------- Máscaras ---------- */
+const MASKS = {
+  doc: v => { const d = digits(v).slice(0, 14);
+    return d.length <= 11
+      ? d.replace(/(\d{3})(\d)/, '$1.$2').replace(/(\d{3})(\d)/, '$1.$2').replace(/(\d{3})(\d{1,2})$/, '$1-$2')
+      : d.replace(/(\d{2})(\d)/, '$1.$2').replace(/(\d{3})(\d)/, '$1.$2').replace(/(\d{3})(\d)/, '$1/$2').replace(/(\d{4})(\d)/, '$1-$2'); },
+  fone: v => digits(v).slice(0, 11).replace(/(\d{2})(\d)/, '($1) $2').replace(/(\d{5})(\d)/, '$1-$2'),
+  cep: v => digits(v).slice(0, 8).replace(/(\d{5})(\d)/, '$1-$2'),
+  cc: v => digits(v).slice(0, 16).replace(/(\d{4})(?=\d)/g, '$1 '),
+  val: v => digits(v).slice(0, 4).replace(/(\d{2})(\d)/, '$1/$2'),
+  cvv: v => digits(v).slice(0, 4)
+};
+$$('[data-mask]').forEach(i => i.addEventListener('input', () => {
+  i.value = MASKS[i.dataset.mask](i.value);
+  if (i.name === 'cep') lookupCep(digits(i.value));
+  if (i.name === 'cc') guardCard(i);
+}));
+
+/* impede que um cartão real seja digitado na demonstração */
+function guardCard(input){
+  const d = digits(input.value);
+  if (d.length >= 6 && !TEST_CARDS.some(c => c.startsWith(d))) {
+    input.value = '';
+    setError(input, 'Demonstração: use um cartão de teste, nunca um cartão real.');
+  }
+}
+$('#testCard').addEventListener('click', () => {
+  Object.entries({ cc: MASKS.cc(TEST_CARDS[0]), ccnome: 'CLIENTE TESTE', val: '12/30', cvv: '123' })
+    .forEach(([n, v]) => { el[n].value = v; setError(el[n], ''); });
+});
+
+/* ---------- CEP (ViaCEP) e frete ---------- */
+el.uf.innerHTML = '<option value="">UF</option>' + 'AC AL AP AM BA CE DF ES GO MA MT MS MG PA PB PR PE PI RJ RN RS RO RR SC SP SE TO'.split(' ').map(u => `<option>${u}</option>`).join('');
+let lastCep = '';
+async function lookupCep(cep){
+  if (cep.length !== 8) { lastCep = ''; return; }
+  if (cep === lastCep) return;
+  lastCep = cep;
+  const status = $('#cepStatus');
+  status.textContent = 'Buscando endereço…';
+  try {
+    const r = await fetch(`https://viacep.com.br/ws/${cep}/json/`, { signal: AbortSignal.timeout(8000) });
+    const d = await r.json();
+    if (cep !== lastCep) return;            // o CEP mudou enquanto buscava
+    if (d.erro) { status.textContent = 'CEP não encontrado. Confira ou preencha manualmente.'; return; }
+    for (const [name, value] of [['rua', d.logradouro], ['bairro', d.bairro], ['cidade', d.localidade], ['uf', d.uf]]) {
+      el[name].value = value || '';
+      if (value) setError(el[name], '');
+    }
+    status.textContent = `${d.localidade} / ${d.uf}`;
+    updateShipping();
+    (d.logradouro ? el.numero : el.rua).focus();
+  } catch {
+    lastCep = '';
+    status.textContent = 'Não foi possível buscar o CEP. Preencha o endereço manualmente.';
+  }
+}
+const isExpress = () => el.uf.value === 'BA' && CONFIG.expressCities.includes(el.cidade.value.trim().toLowerCase());
+function updateShipping(){
+  const ok = isExpress();
+  if (!ok) ship = 'nacional';
+  $('#ship').innerHTML = Object.entries(CONFIG.shipping).map(([k, s]) => `
+    <label class="opt"><input type="radio" name="frete" value="${k}" ${k === ship ? 'checked' : ''} ${k === 'expressa' && !ok ? 'disabled' : ''}>
+      <span><strong>${s.label}</strong><small>${s.eta} · ${brl(s.price)}</small></span></label>`).join('');
+  render();
+}
+$('#ship').addEventListener('change', e => { ship = e.target.value; render(); });
+el.cidade.addEventListener('change', updateShipping);
+el.uf.addEventListener('change', updateShipping);
+
+/* ---------- Abas de pagamento, PIX ---------- */
+$$('[data-pay]').forEach(b => b.addEventListener('click', () => {
+  pay = b.dataset.pay;
+  $$('[data-pay]').forEach(x => x.setAttribute('aria-selected', x === b));
+  $$('[data-panel]').forEach(p => p.hidden = p.dataset.panel !== pay);
+  render();
+}));
+let pixId, pixEnd;
+function newPix(){
+  pixId = Math.random().toString(36).slice(2, 10).toUpperCase();
+  pixEnd = Date.now() + CONFIG.pixMinutes * 60000;
+  // desenho ilustrativo: propositalmente não é um QR Code legível
+  const finder = (x, y) => `<path d="M${x} ${y}h7v7h-7zm1 1v5h5v-5z" fill-rule="evenodd"/><path d="M${x+2} ${y+2}h3v3h-3z"/>`;
+  let dots = '';
+  for (let y = 0; y < 25; y++) for (let x = 0; x < 25; x++)
+    if (!((x < 8 && y < 8) || (x > 16 && y < 8) || (x < 8 && y > 16)) && Math.random() > .52) dots += `M${x} ${y}h1v1h-1z`;
+  $('#qr').innerHTML = `<svg viewBox="0 0 25 25" role="img" aria-label="QR Code ilustrativo">${finder(0,0)}${finder(18,0)}${finder(0,18)}<path d="${dots}"/></svg>`;
+  tick();
+}
+function tick(){
+  const s = Math.max(0, Math.round((pixEnd - Date.now()) / 1000));
+  $('#timer').textContent = `${String(Math.floor(s / 60)).padStart(2,'0')}:${String(s % 60).padStart(2,'0')}`;
+  $('#renew').hidden = s > 0;
+}
+$('#renew').addEventListener('click', () => { newPix(); render(); });
+setInterval(tick, 1000);
+
+document.addEventListener('click', async e => {
+  const b = e.target.closest('[data-copy]');
+  if (!b) return;
+  const text = $('#' + b.dataset.copy).textContent;
+  try { await navigator.clipboard.writeText(text); b.textContent = 'Código copiado ✓'; }
+  catch { getSelection().selectAllChildren($('#' + b.dataset.copy)); b.textContent = 'Selecionado: use Ctrl+C'; }
+});
+
+/* ---------- Validação ---------- */
+function validDoc(v){
+  const d = digits(v);
+  if (![11, 14].includes(d.length) || /^(\d)\1+$/.test(d)) return false;
+  const check = n => {
+    let sum = 0, w = d.length === 11 ? n + 1 : n - 7;
+    for (let i = 0; i < n; i++) { sum += d[i] * w--; if (d.length === 14 && w < 2) w = 9; }
+    const r = sum % 11;
+    return (r < 2 ? 0 : 11 - r) === Number(d[n]);
+  };
+  return check(d.length - 2) && check(d.length - 1);
+}
+function validExpiry(v){
+  const m = v.match(/^(\d{2})\/(\d{2})$/);
+  if (!m || +m[1] < 1 || +m[1] > 12) return false;
+  return new Date(2000 + +m[2], +m[1], 1) > new Date();
+}
+const RULES = {
+  nome:  v => v.trim().split(/\s+/).length >= 2 || 'Informe nome e sobrenome.',
+  email: v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) || 'E-mail inválido.',
+  doc:   v => validDoc(v) || 'CPF ou CNPJ inválido.',
+  fone:  v => digits(v).length === 11 || 'Informe DDD e celular.',
+  cep:   v => digits(v).length === 8 || 'CEP incompleto.',
+  cc:    v => TEST_CARDS.includes(digits(v)) || 'Use um cartão de teste.',
+  val:   v => validExpiry(v) || 'Validade inválida.',
+  cvv:   v => /^\d{3,4}$/.test(v) || 'CVV inválido.'
+};
+function setError(input, text){
+  input.setAttribute('aria-invalid', !!text);
+  let m = input.parentElement.querySelector('.msg');
+  if (!m && text) { m = document.createElement('span'); m.className = 'msg'; input.parentElement.append(m); }
+  if (m) m.textContent = text;
+}
+function validate(){
+  let first = null;
+  $$('[required]', form).forEach(i => {
+    if (i.closest('[data-panel][hidden]')) return;      // só o meio de pagamento ativo
+    let error = '';
+    if (i.type === 'checkbox') error = i.checked ? '' : 'Obrigatório.';
+    else if (!i.value.trim()) error = 'Campo obrigatório.';
+    else if (RULES[i.name]) { const r = RULES[i.name](i.value); if (r !== true) error = r; }
+    if (i.type !== 'checkbox') setError(i, error); else i.setAttribute('aria-invalid', !!error);
+    if (error && !first) first = i;
+  });
+  return first;
+}
+form.addEventListener('input', e => { if (e.target.value && e.target.name !== 'cc') setError(e.target, ''); });
+
+/* ---------- Conclusão ---------- */
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  const t = calc(), bad = validate();
+  const problem = !t.lines.length ? 'Seu carrinho está vazio. Adicione uma garrafa no resumo do pedido.'
+    : bad ? (bad.name === 'idade' ? 'Confirme que você tem 18 anos ou mais.' : 'Revise os campos destacados.') : '';
+  $('#formMsg').textContent = problem;
+  if (problem) { if (t.lines.length && bad) bad.focus(); return; }
+
+  const number = `SM-${new Date().toISOString().slice(2,10).replace(/-/g,'')}-${Math.floor(1000 + Math.random() * 9000)}`;
+  const payName = { pix: 'PIX', cartao: `Cartão em ${$('#parcelas').value}x`, boleto: 'Boleto' }[pay];
+  const extra = pay === 'pix'
+    ? `<p><strong>PIX Copia e Cola (exemplo)</strong></p><p class="code" id="doneCode">${$('#pixCode').textContent}</p><button class="ghost" data-copy="doneCode">Copiar código</button>`
+    : pay === 'boleto'
+    ? `<p><strong>Linha digitável (exemplo, não pagável)</strong></p><p class="code" id="doneCode">00000.00000 00000.000000 00000.000000 0 00000000000000</p><p class="hint">Compensação em até 3 dias úteis.</p><button class="ghost" data-copy="doneCode">Copiar linha</button>`
+    : `<p class="hint">Nenhuma cobrança foi feita no cartão.</p>`;
+  // só itens e total vão para o WhatsApp; CPF, e-mail e endereço nunca entram no link
+  const msg = `Olá, San' Mielle! Montei o pedido ${number} no site:\n${itemsText(t)}\nTotal: ${money(t.total)} (${payName})\nPodemos combinar o pagamento e a entrega?`;
+  $('#success').innerHTML = `
+    <div class="badge">✓</div>
+    <h1>Pedido Confirmado</h1>
+    <p>Pedido <strong>${number}</strong></p>
+    <p class="hint">Simulação: nada foi cobrado nem enviado. Para comprar de verdade, fale pelo WhatsApp.</p>
+    <div class="box" style="margin-top:22px">
+      ${t.lines.map(l => `<div class="row"><span>${l.qty}x ${l.name}</span><span>${money(l.total)}</span></div>`).join('')}
+      ${t.couponOff + t.pixOff ? `<div class="row off"><span>Descontos</span><span>− ${money(t.couponOff + t.pixOff)}</span></div>` : ''}
+      <div class="row"><span>${CONFIG.shipping[ship].label}</span><span>${money(t.freight)}</span></div>
+      <div class="row total"><span>Total · ${payName}</span><span>${money(t.total)}</span></div>
+    </div>
+    <div class="box">${extra}</div>
+    <a class="go" style="display:block" href="${waLink(msg)}" target="_blank" rel="noopener noreferrer">ACOMPANHAR PELO WHATSAPP</a>
+    <a class="alt" href="index.html"><u>Voltar para a loja</u></a>`;
+  $('#checkout').hidden = true;
+  $('#success').hidden = false;
+  form.reset();                                   // não mantém dados pessoais na tela
+  cart = Object.fromEntries(Object.keys(cart).map(k => [k, 0])); saveCart();
+  scrollTo(0, 0);
+});
+
+addEventListener('pageshow', e => { if (e.persisted) { cart = readCart(); render(); } });
+addEventListener('storage', e => { if (e.key === CART_KEY) { cart = readCart(); render(); } });
+newPix();
+updateShipping();
+</script>
+</body>
+</html>

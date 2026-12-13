@@ -135,6 +135,14 @@ header nav .buy{border-left:1px solid var(--line);padding-left:clamp(16px,2.2vw,
 .more span{transition:transform .4s var(--ease)}
 .more:hover span{transform:translateX(6px)}
 
+.addrow{display:flex;gap:8px;margin-top:18px}
+.stepper{display:flex;align-items:center;border:1px solid rgba(20,17,14,.16);border-radius:40px}
+.stepper button{width:30px;height:38px}
+.stepper output{min-width:20px;text-align:center;font-size:.8rem}
+.add{flex:1;border:1px solid var(--ink);border-radius:40px;font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;transition:.3s;white-space:nowrap;padding:0 10px}
+.add:hover{background:var(--ink);color:var(--gold2)}
+.addrow+.more{margin-top:16px}
+
 /* ---------- História ---------- */
 .about{padding:clamp(90px,11vw,170px) var(--pad);background:radial-gradient(ellipse 50% 30% at 25% 18%,var(--glow),transparent),var(--bg)}
 .split{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(40px,8vw,130px);align-items:center;max-width:1320px;margin:auto}
@@ -182,6 +190,18 @@ footer .legal strong{display:block;font:italic 400 1.15rem var(--display);color:
 .float svg{width:24px;height:24px}
 body.at-hero .float{opacity:0;pointer-events:none;transform:translateY(12px)}
 
+/* ---------- Carrinho ---------- */
+header nav sup{margin-left:6px;background:var(--gold);color:var(--bg);border-radius:20px;padding:1px 6px;font-size:.6rem;font-weight:500}
+.ctas{display:flex;flex-wrap:wrap;gap:14px}
+.wa.outline{background:none;border:1px solid var(--gold);color:var(--gold2)}
+.wa.outline::after{display:none}
+.wa.outline:hover{background:rgba(200,169,106,.12)}
+.cartbar{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:44;display:flex;align-items:center;gap:22px;white-space:nowrap;background:var(--bg);border:1px solid var(--gold);border-radius:40px;padding:8px 8px 8px 22px;font-size:.72rem;letter-spacing:.08em}
+.cartbar a{background:var(--gold);color:var(--bg);border-radius:30px;padding:8px 18px;font-weight:500;text-transform:uppercase;letter-spacing:.14em}
+.cartbar[hidden]{display:none}
+body.at-hero .cartbar{display:none}
+@media (max-width:600px){.cartbar{left:12px;right:84px;transform:none;justify-content:space-between;gap:8px;padding-left:14px;font-size:.66rem}.cartbar a{padding:8px 12px}.ctas .wa{width:100%;justify-content:center}}
+
 /* ---------- Dialogs ---------- */
 dialog{margin:auto;border:1px solid var(--line);background:var(--panel);color:var(--ivory);width:min(560px,92vw);max-height:88vh;padding:clamp(28px,5vw,48px)}
 dialog::backdrop{background:rgba(8,6,4,.82);backdrop-filter:blur(6px)}
@@ -207,6 +227,8 @@ dialog.gallery{width:min(1100px,94vw)}
   header nav a:not(.buy){display:none}
   header nav .buy{border:0;padding-left:0}
   header .brand img{width:34px}
+  header.solid .brand{flex-direction:column;gap:4px}
+  header.solid .brand img{width:26px}
   header .brand span{font-size:.95rem}
   .split,.process,.cta{grid-template-columns:minmax(0,1fr)}
   .cta .bottles{height:520px}
@@ -258,7 +280,7 @@ dialog.gallery{width:min(1100px,94vw)}
     <a href="#shop">Shop</a>
     <a href="#historia">Nossa História</a>
     <a href="#processo">Hidromelaria</a>
-    <a class="buy" href="#comprar">Comprar</a>
+    <a class="buy" href="checkout.html">Comprar<sup id="cartCount" hidden></sup></a>
   </nav>
 </header>
 
@@ -363,7 +385,10 @@ dialog.gallery{width:min(1100px,94vw)}
     <p class="eyebrow">Compre agora</p>
     <h2>Leve a Bebida dos Deuses para a sua mesa.</h2>
     <p>Atendimento personalizado para pedidos avulsos, kits degustação em 500 ml e 275 ml e eventos. Fale conosco e monte a sua seleção.</p>
-    <a class="wa magnetic" href="https://api.whatsapp.com/send?phone=5575991711509" target="_blank" rel="noopener noreferrer"><svg class="i" aria-hidden="true"><use href="#wpp"/></svg>Comprar pelo WhatsApp</a>
+    <div class="ctas">
+      <a class="wa magnetic" href="checkout.html">Finalizar compra no site</a>
+      <a class="wa outline magnetic" id="waCta" href="https://api.whatsapp.com/send?phone=5575991711509" target="_blank" rel="noopener noreferrer"><svg class="i" aria-hidden="true"><use href="#wpp"/></svg>Pedir pelo WhatsApp</a>
+    </div>
     <div class="kits"><span>Pedidos avulsos</span><span>Kits degustação</span><span>Eventos</span></div>
   </div>
   <div class="bottles reveal"><img src="assets/hero-garrafas.webp" loading="lazy" alt="Hidromel San' Mielle suave e envelhecido em carvalho"></div>
@@ -377,6 +402,8 @@ dialog.gallery{width:min(1100px,94vw)}
 </footer>
 
 <a class="float" href="https://api.whatsapp.com/send?phone=5575991711509" target="_blank" rel="noopener noreferrer" aria-label="Falar no WhatsApp"><svg class="i" aria-hidden="true"><use href="#wpp"/></svg></a>
+
+<div class="cartbar" id="cartbar" role="status" hidden><span id="cartText"></span><a href="checkout.html">Finalizar →</a></div>
 
 <dialog id="details" aria-labelledby="dTitle">
   <button class="close">Fechar ✕</button>
@@ -431,6 +458,10 @@ $('#grid').innerHTML = PRODUCTS.map(([k, ml]) => {
     <div class="sizes" role="group" aria-label="Volume">${[500,275].map(v => `<button data-v="${v}" aria-pressed="${v === ml}">${v} ml</button>`).join('')}</div>
     <p class="notes">${l.notes[ml]}</p>
     <div class="tech"><div><dl><dt>Teor</dt><dd>Alcoólico artesanal</dd><dt>Origem</dt><dd>Bahia, Brasil</dd><dt>Estilo</dt><dd>${k === 'carvalho' ? 'Suave, em chips de carvalho' : 'Suave'}</dd></dl></div></div>
+    <div class="addrow">
+      <div class="stepper" role="group" aria-label="Quantidade"><button data-q="-1" aria-label="Diminuir">−</button><output>1</output><button data-q="1" aria-label="Aumentar">+</button></div>
+      <button class="add">+ Adicionar</button>
+    </div>
     <button class="more">Harmonização <span>→</span></button>
   </article>`;
 }).join('');
@@ -462,6 +493,12 @@ $('#grid').addEventListener('click', e => {
   const card = e.target.closest('.card');
   if (!card) return;
   if (e.target.dataset.v) setSize(card, e.target.dataset.v);
+  const qty = $('.stepper output', card);
+  if (e.target.dataset.q) qty.textContent = Math.min(99, Math.max(1, +qty.textContent + +e.target.dataset.q));
+  if (e.target.closest('.add')) {
+    addToCart(`${card.dataset.line}-${card.dataset.view || card.dataset.ml}`, +qty.textContent);
+    qty.textContent = 1;
+  }
   if (e.target.closest('.more')) {
     const l = LINES[card.dataset.line], ml = card.dataset.view || card.dataset.ml;
     $('#dTitle').textContent = `${l.full} — ${ml} ml`;
@@ -470,6 +507,30 @@ $('#grid').addEventListener('click', e => {
     $('#details').showModal();
   }
 });
+
+/* ----- Carrinho (preços ficam em checkout.html) ----- */
+const CART_KEY = 'sanmielle_cart';
+function readCart(){
+  try { return JSON.parse(localStorage.getItem(CART_KEY)) || {}; } catch { return {}; }
+}
+function addToCart(id, qty){
+  const cart = readCart();
+  cart[id] = Math.min(99, (cart[id] || 0) + qty);
+  try { localStorage.setItem(CART_KEY, JSON.stringify(cart)); } catch {}
+  showCart();
+}
+function showCart(){
+  const items = PRODUCTS.map(([k, ml]) => ({ name: `${LINES[k].full} ${ml} ml`, qty: readCart()[`${k}-${ml}`] | 0 })).filter(i => i.qty > 0);
+  const n = items.reduce((t, i) => t + i.qty, 0);
+  $('#cartCount').textContent = n;
+  $('#cartCount').hidden = $('#cartbar').hidden = !n;
+  $('#cartText').textContent = `${n} ${n === 1 ? 'garrafa' : 'garrafas'} no carrinho`;
+  const text = n ? '&text=' + encodeURIComponent(`Olá, San' Mielle! Quero pedir:\n${items.map(i => `• ${i.qty}x ${i.name}`).join('\n')}`) : '';
+  $('#waCta').href = 'https://api.whatsapp.com/send?phone=5575991711509' + text;
+}
+addEventListener('pageshow', showCart);
+addEventListener('storage', showCart);
+showCart();
 
 /* ----- Dialogs ----- */
 $('#openGallery').addEventListener('click', () => $('#gallery').showModal());
