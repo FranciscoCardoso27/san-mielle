@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>San' Mielle — A Bebida dos Deuses | Hidromel artesanal da Bahia</title>
+<meta name="description" content="Hidromelaria artesanal San' Mielle. Hidromel suave e envelhecido em chips de carvalho francês, 500 ml e 275 ml. Bahia, Brasil.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0C0A08">
+<link rel="icon" href="assets/abelha.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,300;1,400;1,500&family=Montserrat:wght@300;400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0C0A08; --bg2:#18130D; --panel:#110E0B; --glow:#2E2212;
+  --gold:#C8A96A; --gold2:#DFC286; --ivory:#F5F2EB; --muted:#B8B0A2;
+  --paper:#F7F4EE; --ink:#14110E; --line:rgba(200,169,106,.25);
+  --display:'Cormorant Garamond',Georgia,serif; --script:'Pinyon Script',cursive; --body:'Montserrat',system-ui,sans-serif;
+  --pad:clamp(20px,5vw,80px); --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ivory);font:300 15px/1.85 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:1px solid var(--gold2);outline-offset:4px}
+h1,h2,h3{font-family:var(--display);font-weight:500;line-height:1.05}
+h2{font-size:clamp(2.2rem,4.6vw,4.2rem);text-transform:uppercase;letter-spacing:.06em}
+h2 em{display:block;text-transform:none;letter-spacing:.01em;font-weight:300;color:var(--gold)}
+.eyebrow{font-size:.68rem;letter-spacing:.38em;text-transform:uppercase;color:var(--gold);margin-bottom:22px}
+section{position:relative;scroll-margin-top:0}
+
+/* ---------- Header ---------- */
+header{position:fixed;inset:0 0 auto;z-index:40;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:18px var(--pad);transition:background .4s,padding .4s;border-bottom:1px solid transparent}
+header.solid{background:rgba(12,10,8,.95);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding-block:10px;border-color:var(--line)}
+.burger{justify-self:start;width:34px;height:30px;position:relative}
+.burger::before,.burger::after{content:"";position:absolute;left:0;width:34px;height:1px;background:var(--ivory);transition:.35s var(--ease)}
+.burger::before{top:11px}.burger::after{top:18px}
+.burger:hover::after{width:22px}
+.brand{display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--gold)}
+.brand img{width:48px;transition:width .4s}
+.brand span{font:400 1.15rem/1 var(--display);letter-spacing:.14em;white-space:nowrap}
+header.solid .brand{flex-direction:row;gap:12px}
+header.solid .brand img{width:30px}
+header nav{justify-self:end;display:flex;align-items:center;gap:clamp(16px,2.2vw,34px);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase}
+header nav a{position:relative;padding:4px 0;white-space:nowrap}
+header nav a::after{content:"";position:absolute;left:0;right:100%;bottom:0;height:1px;background:var(--gold);transition:right .35s var(--ease)}
+header nav a:hover::after{right:0}
+header nav .buy{border-left:1px solid var(--line);padding-left:clamp(16px,2.2vw,34px);color:var(--gold2)}
+
+/* ---------- Menu ---------- */
+.drawer{position:fixed;inset:0;z-index:60;background:rgba(12,10,8,.97);display:flex;flex-direction:column;justify-content:center;padding:var(--pad);gap:8px;opacity:0;visibility:hidden;transition:.45s var(--ease)}
+.drawer.open{opacity:1;visibility:visible}
+.drawer a{font:400 clamp(2rem,6vw,3.6rem)/1.35 var(--display);letter-spacing:.06em;text-transform:uppercase;width:max-content;max-width:100%;transition:color .3s,transform .4s var(--ease)}
+.drawer a:hover{color:var(--gold);transform:translateX(10px)}
+.close{position:absolute;top:24px;right:var(--pad);font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;color:var(--muted)}
+
+/* ---------- Hero ---------- */
+.hero{height:100vh;height:100svh;min-height:620px;overflow:hidden;
+  background:
+    radial-gradient(ellipse 30% 55% at 63% 68%,rgba(150,104,45,.55),rgba(46,34,18,.45) 45%,transparent 75%),
+    linear-gradient(180deg,#0e0b08 0,#100c08 83%,#0b0906 83%,#0c0a08 100%)}
+.slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .9s var(--ease),visibility .9s}
+.slide.on{opacity:1;visibility:visible}
+.copy{position:absolute;left:clamp(20px,9.4vw,240px);top:30%;z-index:2}
+.copy .h{font:400 clamp(3rem,7.3vw,9rem)/.95 var(--display);text-transform:uppercase;white-space:nowrap}
+.copy .s{display:block;font:400 clamp(3.4rem,7.6vw,9.4rem)/1 var(--script);color:var(--gold);text-transform:none;margin:-.18em 0 0 1.6em;position:relative;white-space:nowrap}
+.figure{position:absolute;left:62%;bottom:2%;height:82%;aspect-ratio:640/1220;transform:translateX(-50%)}
+.figure img,.cta .bottles img{width:100%;height:100%;object-fit:cover;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 88%,transparent),linear-gradient(180deg,transparent,#000 5%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 88%,transparent),linear-gradient(180deg,transparent,#000 5%,#000 86%,transparent);-webkit-mask-composite:source-in;mask-composite:intersect}
+.figure.framed{height:62%;bottom:17%;aspect-ratio:4/5;border:1px solid var(--line);padding:12px}
+.figure.framed img{-webkit-mask-image:none;mask-image:none;filter:brightness(.92) sepia(.12)}
+.note{position:absolute;right:clamp(20px,4.5%,200px);top:33%;width:min(320px,18vw);min-width:200px;text-align:right;font-size:clamp(.82rem,.95vw,1.05rem);z-index:2}
+.story{position:absolute;right:clamp(20px,4.5%,200px);top:66%;font:400 clamp(1.15rem,1.6vw,2.1rem) var(--script);z-index:3}
+.story span{color:var(--gold);font-size:.7em;display:inline-block;transition:transform .5s var(--ease)}
+.story:hover span{transform:rotate(90deg) scale(1.3)}
+.count{position:absolute;left:clamp(20px,9.4vw,240px);top:23%;font:italic 300 1.4rem var(--display);z-index:3}
+.count i{color:var(--muted);margin:0 10px}
+.arrows{position:absolute;left:clamp(20px,9.4vw,240px);top:73%;display:flex;gap:48px;z-index:3}
+.arrows button{width:96px;height:32px;position:relative}
+.arrows button::before{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:var(--ivory);opacity:.7;transition:.35s}
+.arrows button::after{content:"✦";position:absolute;top:50%;transform:translateY(-50%);font-size:.55rem}
+.arrows .prev::after{left:-3px}.arrows .next::after{right:-3px}
+.arrows button:hover::before{background:var(--gold2);opacity:1}
+.arrows button:hover::after{color:var(--gold2)}
+.foot{position:absolute;bottom:26px;z-index:3;font:400 .95rem var(--display);letter-spacing:.06em;text-transform:uppercase;display:flex;gap:18px;align-items:center}
+.foot.l{left:var(--pad)}.foot.r{right:var(--pad)}
+.foot a:hover,.foot button:hover{color:var(--gold2)}
+.foot button{text-transform:uppercase;letter-spacing:inherit}
+.dots{display:inline-grid;grid-template-columns:5px 5px;gap:5px;margin-right:10px}
+.dots i{width:5px;height:5px;border-radius:50%;background:var(--gold)}
+.sep{width:1px;height:18px;background:var(--line)}
+.scroll{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);display:flex;flex-direction:column-reverse;align-items:center;gap:10px;z-index:3}
+.scroll span{writing-mode:vertical-rl;transform:rotate(180deg);font:400 1.15rem var(--script)}
+.scroll b{width:1px;height:52px;background:linear-gradient(var(--gold),transparent);animation:drop 2.4s infinite var(--ease)}
+@keyframes drop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* ---------- Catálogo ---------- */
+.catalog{background:var(--paper);color:var(--ink);padding:clamp(90px,11vw,160px) var(--pad)}
+.catalog .eyebrow{color:#8b6d33}
+.catalog h2 em{color:#8b6d33}
+.cat-head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap;margin-bottom:56px}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.filters button{border:1px solid rgba(20,17,14,.16);border-radius:40px;padding:9px 20px;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;transition:.3s}
+.filters button:hover{border-color:var(--gold)}
+.filters button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(139,109,51,.25);border:1px solid rgba(139,109,51,.25)}
+.card{background:var(--paper);display:flex;flex-direction:column;padding:26px 22px 24px;position:relative;animation:in .6s var(--ease) both}
+.card[hidden]{display:none}
+.grid.few{grid-template-columns:repeat(auto-fit,minmax(260px,380px));justify-content:center;background:none;border:0;gap:20px}
+.grid.few .card{border:1px solid rgba(139,109,51,.25)}
+@keyframes in{from{opacity:0;transform:translateY(14px)}}
+.tag{display:flex;justify-content:space-between;font-size:.62rem;letter-spacing:.24em;text-transform:uppercase;color:#7b705f}
+.stage{height:clamp(340px,34vw,480px);display:flex;align-items:flex-end;justify-content:center;margin:18px 0 26px;padding-bottom:18px;position:relative}
+.stage::before{content:"";position:absolute;inset:6% 0 0;background:radial-gradient(ellipse 50% 48% at 50% 55%,rgba(223,194,134,.6),transparent 100%);opacity:0;transition:opacity .6s}
+.stage::after{content:"";position:absolute;bottom:8px;width:44%;height:18px;border-radius:50%;background:radial-gradient(closest-side,rgba(20,17,14,.28),transparent)}
+.stage img{position:relative;z-index:1;height:100%;width:auto;object-fit:contain;transition:transform .7s var(--ease),filter .7s;filter:drop-shadow(0 8px 10px rgba(20,17,14,.14))}
+.stage img.sm{height:70%}
+.card:hover .stage::before,.card:focus-within .stage::before{opacity:1}
+.card:hover .stage img{transform:translateY(-12px) scale(1.025);filter:drop-shadow(0 22px 18px rgba(20,17,14,.18))}
+.card h3{font-size:1.5rem;min-height:2.2em}
+.sizes{display:flex;gap:6px;margin:14px 0}
+.sizes button{font-size:.68rem;letter-spacing:.08em;padding:4px 12px;border:1px solid rgba(20,17,14,.16);border-radius:30px}
+.sizes button[aria-pressed="true"]{border-color:#8b6d33;color:#8b6d33;font-weight:500}
+.notes{font-size:.82rem;color:#5d5447;flex:1}
+.tech{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--ease)}
+.tech>div{overflow:hidden}
+.tech dl{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;font-size:.72rem;padding-top:14px}
+.tech dt{color:#8b6d33;text-transform:uppercase;letter-spacing:.14em;font-size:.62rem;align-self:center}
+.card:hover .tech,.card:focus-within .tech{grid-template-rows:1fr}
+@media (hover:none){.tech{grid-template-rows:1fr}}
+.more{margin-top:20px;border-top:1px solid rgba(139,109,51,.25);padding-top:16px;display:flex;justify-content:space-between;font-size:.66rem;letter-spacing:.22em;text-transform:uppercase}
+.more span{transition:transform .4s var(--ease)}
+.more:hover span{transform:translateX(6px)}
+
+/* ---------- História ---------- */
+.about{padding:clamp(90px,11vw,170px) var(--pad);background:radial-gradient(ellipse 50% 30% at 25% 18%,var(--glow),transparent),var(--bg)}
+.split{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(40px,8vw,130px);align-items:center;max-width:1320px;margin:auto}
+.frame{position:relative;border:1px solid var(--line);padding:14px}
+.frame img{width:100%;height:auto}
+.frame figcaption{font:italic 1.1rem var(--display);color:var(--muted);padding:12px 2px 0}
+.frame.back{margin:0 0 40px}
+.text p{color:var(--muted);margin-top:24px;max-width:46ch}
+blockquote{font:italic 300 clamp(1.5rem,2.4vw,2.1rem)/1.4 var(--display);color:var(--gold2);margin-top:36px;padding-left:24px;border-left:1px solid var(--gold)}
+.process{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(40px,8vw,130px);align-items:center;max-width:1320px;margin:clamp(100px,13vw,200px) auto 0;scroll-margin-top:90px}
+.collage{position:relative;padding:0 0 70px}
+.collage .frame{width:80%}
+.collage .detail{position:absolute;right:0;bottom:0;width:42%;border:1px solid var(--gold);padding:8px;background:var(--bg)}
+.collage .detail img{aspect-ratio:4/5;object-fit:cover;width:100%}
+ol{list-style:none;margin-top:44px}
+ol li{display:grid;grid-template-columns:70px 1fr;gap:14px;padding:30px 0;border-top:1px solid var(--line);transition:padding .4s var(--ease)}
+ol li:last-child{border-bottom:1px solid var(--line)}
+ol li:hover{padding-left:10px}
+ol .n{font:italic 2rem/1 var(--display);color:var(--gold)}
+ol h3{font-size:1.55rem;margin-bottom:6px}
+ol p{color:var(--muted);font-size:.86rem}
+
+/* ---------- CTA ---------- */
+.cta{min-height:100svh;display:grid;grid-template-columns:1fr minmax(0,460px);gap:clamp(30px,6vw,100px);align-items:center;padding:120px var(--pad) 80px;overflow:hidden;
+  background:radial-gradient(ellipse 45% 60% at 72% 55%,rgba(150,104,45,.42),rgba(46,34,18,.4) 45%,transparent 75%),repeating-linear-gradient(115deg,rgba(255,255,255,.012) 0 1px,transparent 1px 5px),var(--bg)}
+.cta p{color:var(--muted);max-width:50ch;margin:30px 0 42px}
+.cta h2{max-width:18ch;font-size:clamp(2.1rem,3.6vw,3.8rem)}
+.kits{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:40px;font-size:.66rem;letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
+.kits span::before{content:"✦";color:var(--gold);margin-right:10px}
+.cta .bottles{height:min(78svh,760px);aspect-ratio:640/1220;justify-self:center}
+.wa{display:inline-flex;align-items:center;gap:14px;background:linear-gradient(135deg,#C8A96A,#DFC286 50%,#C8A96A);color:var(--bg);font-weight:500;font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;padding:20px 36px;border-radius:2px;position:relative;overflow:hidden;transition:transform .35s var(--ease),filter .3s}
+.wa::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.6),transparent);animation:shimmer 4s infinite}
+.wa:hover{filter:brightness(1.07)}
+@keyframes shimmer{0%,55%{left:-60%}100%{left:130%}}
+svg.i{width:20px;height:20px;fill:currentColor;flex:none}
+footer{border-top:1px solid var(--line);padding:70px var(--pad) 110px;display:grid;grid-template-columns:1fr auto 1fr;gap:32px;align-items:center;text-align:center}
+footer .brand{justify-self:start}
+footer nav{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:12px 28px;font-size:.66rem;letter-spacing:.2em;text-transform:uppercase}
+footer nav a:hover{color:var(--gold2)}
+footer .legal{font-size:.75rem;color:var(--muted)}
+footer .legal strong{display:block;font:italic 400 1.15rem var(--display);color:var(--ivory)}
+
+.float{position:fixed;right:22px;bottom:22px;z-index:45;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--gold);color:var(--gold2);background:rgba(12,10,8,.85);backdrop-filter:blur(10px);transition:.35s var(--ease)}
+.float:hover{background:var(--gold);color:var(--bg)}
+.float svg{width:24px;height:24px}
+body.at-hero .float{opacity:0;pointer-events:none;transform:translateY(12px)}
+
+/* ---------- Dialogs ---------- */
+dialog{margin:auto;border:1px solid var(--line);background:var(--panel);color:var(--ivory);width:min(560px,92vw);max-height:88vh;padding:clamp(28px,5vw,48px)}
+dialog::backdrop{background:rgba(8,6,4,.82);backdrop-filter:blur(6px)}
+dialog h3{font-size:2rem;margin-bottom:18px}
+dialog p{color:var(--muted);margin-bottom:14px}
+dialog ul{list-style:none;margin:0 0 30px}
+dialog li{padding:10px 0;border-top:1px solid var(--line);font-size:.86rem}
+dialog .close{top:16px;right:20px}
+dialog.gallery{width:min(1100px,94vw)}
+.shots{columns:3 220px;column-gap:14px;margin-top:20px}
+.shots img{width:100%;margin-bottom:14px;border:1px solid var(--line)}
+
+.reveal{opacity:0;transform:translateY(28px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.reveal.seen{opacity:1;transform:none}
+
+/* ---------- Responsivo ---------- */
+@media (max-width:1180px){.grid{grid-template-columns:repeat(2,1fr)}.stage{height:440px}}
+@media (min-width:901px) and (max-width:1250px){
+  header nav{gap:14px;font-size:.64rem;letter-spacing:.08em}
+  header nav .buy{padding-left:14px}
+}
+@media (max-width:900px){
+  header nav a:not(.buy){display:none}
+  header nav .buy{border:0;padding-left:0}
+  header .brand img{width:34px}
+  header .brand span{font-size:.95rem}
+  .split,.process,.cta{grid-template-columns:minmax(0,1fr)}
+  .cta .bottles{height:520px}
+  footer{grid-template-columns:1fr;justify-items:center}
+  footer .brand{justify-self:center}
+  footer nav{justify-content:center}
+}
+/* Hero empilhado: celular e telas em retrato */
+@media (max-width:900px),(max-aspect-ratio:1/1){
+  .hero{height:auto;min-height:100svh;display:grid;background:radial-gradient(ellipse 80% 30% at 50% 48%,rgba(150,104,45,.5),transparent 75%),var(--bg);padding:104px 0 96px}
+  .slide{position:relative;inset:auto;grid-area:1/1;display:flex;flex-direction:column;align-items:center;text-align:center;padding:36px 24px 70px}
+  .copy,.figure,.note,.story{position:static;transform:none}
+  .copy .h{font-size:clamp(2.6rem,13vw,5.5rem)}
+  .copy .s{margin:-.15em 0 0;font-size:clamp(3rem,15vw,6rem)}
+  .figure{height:min(52svh,520px);margin-top:14px}
+  .figure.framed{height:auto;width:min(340px,80vw);margin:30px 0}
+  .note{width:auto;max-width:360px;min-width:0;text-align:center;margin-top:18px}
+  .story{margin-top:22px}
+  .count{left:24px;top:96px}
+  .arrows{left:50%;transform:translateX(-50%);top:auto;bottom:100px;gap:36px}
+  .arrows button{width:70px}
+  .scroll{display:none}
+  .foot{font-size:.78rem;bottom:28px;gap:12px}
+}
+@media (max-width:600px){
+  .grid{grid-template-columns:1fr}
+  .stage{height:420px}
+  .foot{left:0;right:0;justify-content:center}
+  .foot.l{bottom:56px}
+  .foot.r{bottom:22px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body class="at-hero">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="wpp" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.4-2.9c-.3-.4 0-.5.2-.8l.4-.4.3-.5v-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.3.3-1 1-1 2.3s1 2.700 1.1 2.9c.1.2 2 3 4.800 4.200 1.8.8 2.5.8 3.4.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.100.2-1.200-.1-.2-.3-.2-.6-.4z"/></symbol>
+</svg>
+
+<header id="header">
+  <button class="burger" aria-label="Abrir menu" aria-expanded="false"></button>
+  <a class="brand" href="#inicio"><img src="assets/abelha.png" alt="" width="48" height="46"><span>SAN’ MIELLE</span></a>
+  <nav aria-label="Principal">
+    <a href="#shop">Shop</a>
+    <a href="#historia">Nossa História</a>
+    <a href="#processo">Hidromelaria</a>
+    <a class="buy" href="#comprar">Comprar</a>
+  </nav>
+</header>
+
+<div class="drawer" id="drawer" inert>
+  <button class="close">Fechar ✕</button>
+  <a href="#inicio">Início</a>
+  <a href="#shop">Shop</a>
+  <a href="#historia">Nossa História</a>
+  <a href="#processo">Hidromelaria</a>
+  <a href="#comprar">Comprar</a>
+</div>
+
+<main>
+<!-- ================= HERO ================= -->
+<section class="hero" id="inicio" aria-roledescription="carrossel">
+  <div class="count" aria-live="polite"><span id="cur">01</span><i>|</i>03</div>
+
+  <div class="slide on">
+    <h1 class="copy"><span class="h">A Bebida</span><span class="s">dos Deuses</span></h1>
+    <div class="figure"><img src="assets/hero-garrafas.webp" alt="Garrafas de hidromel San' Mielle, rótulo branco e rótulo preto" fetchpriority="high"></div>
+    <p class="note">Nascido da harmonia entre o mel puro e a tradição ancestral, o hidromel San’ Mielle resgata a verdadeira bebida dos deuses em cada nota dourada e sofisticada.</p>
+    <a class="story" href="#historia">Descubra Nossa História — <span>✦</span></a>
+  </div>
+
+  <div class="slide" inert>
+    <h2 class="copy"><span class="h">O Carvalho</span><span class="s">Francês</span></h2>
+    <div class="figure framed"><img src="Hidromel envelhecido.png" alt="Hidromel envelhecido em chips de carvalho francês, 500 ml e 275 ml" loading="lazy"></div>
+    <p class="note">O descanso em chips de carvalho francês traz notas amadeiradas, baunilha sutil e um final aveludado.</p>
+    <a class="story" href="#shop">Conheça os Rótulos — <span>✦</span></a>
+  </div>
+
+  <div class="slide" inert>
+    <h2 class="copy"><span class="h">O Mel</span><span class="s">da Bahia</span></h2>
+    <div class="figure framed"><img src="Hidromel suave.png" alt="Hidromel suave, 500 ml e 275 ml" loading="lazy"></div>
+    <p class="note">Leve, floral e refrescante: o hidromel suave deixa a pureza do mel baiano falar por si.</p>
+    <a class="story" href="#processo">Como Nasce — <span>✦</span></a>
+  </div>
+
+  <div class="arrows">
+    <button class="prev" aria-label="Destaque anterior"></button>
+    <button class="next" aria-label="Próximo destaque"></button>
+  </div>
+  <div class="foot l"><button id="openGallery"><span class="dots"><i></i><i></i><i></i><i></i></span>Galeria</button></div>
+  <a class="scroll" href="#shop"><b></b><span>Scroll para explorar</span></a>
+  <div class="foot r"><a href="#comprar">Club San’ Mielle</a><span class="sep"></span><a href="https://api.whatsapp.com/send?phone=5575991711509" target="_blank" rel="noopener noreferrer">Visite-nos</a></div>
+</section>
+
+<!-- ================= CATÁLOGO ================= -->
+<section class="catalog" id="shop">
+  <div class="cat-head reveal">
+    <div>
+      <p class="eyebrow">A coleção</p>
+      <h2>Nossos rótulos<em>dourados em cada taça</em></h2>
+    </div>
+    <div class="filters" role="group" aria-label="Filtrar produtos">
+      <button data-f="todos" aria-pressed="true">Todos</button>
+      <button data-f="500" aria-pressed="false">500 ml</button>
+      <button data-f="275" aria-pressed="false">275 ml</button>
+      <button data-f="carvalho" aria-pressed="false">Carvalho Francês</button>
+      <button data-f="suave" aria-pressed="false">Suave</button>
+    </div>
+  </div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<!-- ================= HISTÓRIA ================= -->
+<section class="about" id="historia">
+  <div class="split">
+    <figure class="frame reveal">
+      <img src="Ceo1.png" width="874" height="863" loading="lazy" alt="Fundadora da San' Mielle segurando as duas garrafas de hidromel">
+      <figcaption>A fundadora da San’ Mielle</figcaption>
+    </figure>
+    <div class="text reveal">
+      <p class="eyebrow">Quem somos</p>
+      <h2>A fundadora<em>e a sua visão</em></h2>
+      <p>A San’ Mielle nasce do desejo de unir a tradição milenar da fermentação do mel à elegância contemporânea da Bahia.</p>
+      <p>Uma bebida autoral, feita com tempo e cuidado, para quem acredita que certas celebrações merecem ser lembradas.</p>
+      <blockquote>Cada garrafa é um convite para brindar devagar.</blockquote>
+    </div>
+  </div>
+
+  <div class="process" id="processo">
+    <div class="collage reveal">
+      <figure class="frame"><img src="CEO3.png" width="677" height="858" loading="lazy" alt="Fundadora apresentando uma taça e a garrafa envelhecida em carvalho"></figure>
+      <div class="detail"><img src="Hidromel envelhecido.png" loading="lazy" alt="Detalhe das garrafas envelhecidas em carvalho francês"></div>
+    </div>
+    <div class="reveal">
+      <p class="eyebrow">Hidromelaria</p>
+      <h2>Como nasce<em>o nosso hidromel</em></h2>
+      <ol>
+        <li><span class="n">01</span><div><h3>Méis puros da Bahia</h3><p>Seleção rigorosa: tudo começa na escolha do mel, que define o aroma, o corpo e a cor de cada lote.</p></div></li>
+        <li><span class="n">02</span><div><h3>Fermentação lenta</h3><p>Controlada com rigor artesanal, sem pressa, para que o mel se transforme preservando a sua delicadeza.</p></div></li>
+        <li><span class="n">03</span><div><h3>Maturação refinada</h3><p>Inclui o descanso em chips de carvalho francês, que dá ao hidromel uma complexidade aromática única.</p></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ================= COMPRAR ================= -->
+<section class="cta" id="comprar">
+  <div class="reveal">
+    <p class="eyebrow">Compre agora</p>
+    <h2>Leve a Bebida dos Deuses para a sua mesa.</h2>
+    <p>Atendimento personalizado para pedidos avulsos, kits degustação em 500 ml e 275 ml e eventos. Fale conosco e monte a sua seleção.</p>
+    <a class="wa magnetic" href="https://api.whatsapp.com/send?phone=5575991711509" target="_blank" rel="noopener noreferrer"><svg class="i" aria-hidden="true"><use href="#wpp"/></svg>Comprar pelo WhatsApp</a>
+    <div class="kits"><span>Pedidos avulsos</span><span>Kits degustação</span><span>Eventos</span></div>
+  </div>
+  <div class="bottles reveal"><img src="assets/hero-garrafas.webp" loading="lazy" alt="Hidromel San' Mielle suave e envelhecido em carvalho"></div>
+</section>
+</main>
+
+<footer>
+  <a class="brand" href="#inicio"><img src="assets/abelha.png" alt="" width="48" height="46"><span>SAN’ MIELLE</span></a>
+  <div class="legal"><strong>Aprecie com moderação.</strong>Venda proibida para menores de 18 anos.<br>Bahia, Brasil</div>
+  <nav aria-label="Rodapé"><a href="#shop">Shop</a><a href="#historia">Nossa História</a><a href="#processo">Hidromelaria</a><a href="#comprar">Comprar</a></nav>
+</footer>
+
+<a class="float" href="https://api.whatsapp.com/send?phone=5575991711509" target="_blank" rel="noopener noreferrer" aria-label="Falar no WhatsApp"><svg class="i" aria-hidden="true"><use href="#wpp"/></svg></a>
+
+<dialog id="details" aria-labelledby="dTitle">
+  <button class="close">Fechar ✕</button>
+  <p class="eyebrow">Harmonização</p>
+  <h3 id="dTitle"></h3>
+  <p id="dText"></p>
+  <ul id="dList"></ul>
+  <a class="wa" href="https://api.whatsapp.com/send?phone=5575991711509" target="_blank" rel="noopener noreferrer"><svg class="i" aria-hidden="true"><use href="#wpp"/></svg>Pedir pelo WhatsApp</a>
+</dialog>
+
+<dialog id="gallery" class="gallery" aria-label="Galeria">
+  <button class="close">Fechar ✕</button>
+  <p class="eyebrow">Galeria</p>
+  <div class="shots">
+    <img src="Ceo1.png" loading="lazy" alt="Fundadora com as duas garrafas">
+    <img src="Hidromel envelhecido.png" loading="lazy" alt="Hidromel envelhecido em carvalho francês">
+    <img src="CEO2.png" loading="lazy" alt="Fundadora brindando com uma taça de hidromel">
+    <img src="Hidromel suave.png" loading="lazy" alt="Hidromel suave">
+    <img src="CEO3.png" loading="lazy" alt="Fundadora com taça e garrafa">
+  </div>
+</dialog>
+
+<script>
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+
+/* ----- Produtos: edite aqui nomes, notas e harmonizações ----- */
+const LINES = {
+  carvalho: {
+    name: 'Suave com Carvalho Francês', label: 'Rótulo preto',
+    full: 'Hidromel Suave Envelhecido em Chips de Carvalho Francês',
+    notes: { 500: 'Notas amadeiradas, baunilha sutil, mel silvestre e final aveludado.',
+             275: 'Long neck em dose individual, ideal para harmonizações e experiências exclusivas.' },
+    pair: ['Queijos curados e castanhas', 'Carnes assadas e molhos encorpados', 'Chocolate meio amargo']
+  },
+  suave: {
+    name: 'Hidromel Suave', label: 'Rótulo branco',
+    full: 'Hidromel Suave',
+    notes: { 500: 'Leve, floral, refrescante e equilibrado, ressaltando a pureza do mel baiano.',
+             275: 'Versão compacta para brindes e degustação.' },
+    pair: ['Queijos frescos e frutas', 'Frutos do mar e saladas', 'Sobremesas cítricas']
+  }
+};
+const PRODUCTS = [['carvalho',500],['carvalho',275],['suave',500],['suave',275]];
+
+$('#grid').innerHTML = PRODUCTS.map(([k, ml]) => {
+  const l = LINES[k];
+  return `<article class="card" data-line="${k}" data-ml="${ml}">
+    <p class="tag"><span>${l.label}</span><span class="vol">${ml} ml</span></p>
+    <div class="stage"><img class="${ml === 275 ? 'sm' : ''}" src="assets/${k}-${ml}.webp" alt="${l.full} ${ml} ml" loading="lazy"></div>
+    <h3>${l.name}</h3>
+    <div class="sizes" role="group" aria-label="Volume">${[500,275].map(v => `<button data-v="${v}" aria-pressed="${v === ml}">${v} ml</button>`).join('')}</div>
+    <p class="notes">${l.notes[ml]}</p>
+    <div class="tech"><div><dl><dt>Teor</dt><dd>Alcoólico artesanal</dd><dt>Origem</dt><dd>Bahia, Brasil</dd><dt>Estilo</dt><dd>${k === 'carvalho' ? 'Suave, em chips de carvalho' : 'Suave'}</dd></dl></div></div>
+    <button class="more">Harmonização <span>→</span></button>
+  </article>`;
+}).join('');
+
+const cards = $$('.card');
+$$('.filters button').forEach(btn => btn.addEventListener('click', () => {
+  const f = btn.dataset.f;
+  $$('.filters button').forEach(b => b.setAttribute('aria-pressed', b === btn));
+  cards.forEach(c => {
+    // recoloca o card no volume original antes de filtrar
+    setSize(c, c.dataset.ml);
+    c.hidden = !(f === 'todos' || f === c.dataset.line || f === c.dataset.ml);
+  });
+  $('#grid').classList.toggle('few', f !== 'todos');
+}));
+
+function setSize(card, ml){
+  const l = LINES[card.dataset.line], img = $('.stage img', card);
+  card.dataset.view = ml;
+  img.src = `assets/${card.dataset.line}-${ml}.webp`;
+  img.alt = `${l.full} ${ml} ml`;
+  img.classList.toggle('sm', ml == 275);
+  $('.vol', card).textContent = ml + ' ml';
+  $('.notes', card).textContent = l.notes[ml];
+  $$('.sizes button', card).forEach(b => b.setAttribute('aria-pressed', b.dataset.v == ml));
+}
+
+$('#grid').addEventListener('click', e => {
+  const card = e.target.closest('.card');
+  if (!card) return;
+  if (e.target.dataset.v) setSize(card, e.target.dataset.v);
+  if (e.target.closest('.more')) {
+    const l = LINES[card.dataset.line], ml = card.dataset.view || card.dataset.ml;
+    $('#dTitle').textContent = `${l.full} — ${ml} ml`;
+    $('#dText').textContent = l.notes[ml] + ' Sirva bem gelado.';
+    $('#dList').innerHTML = l.pair.map(p => `<li>${p}</li>`).join('');
+    $('#details').showModal();
+  }
+});
+
+/* ----- Dialogs ----- */
+$('#openGallery').addEventListener('click', () => $('#gallery').showModal());
+$$('dialog').forEach(d => d.addEventListener('click', e => {
+  if (e.target === d || e.target.closest('.close')) d.close();
+}));
+
+/* ----- Menu ----- */
+const drawer = $('#drawer'), burger = $('.burger');
+function menu(open){
+  drawer.classList.toggle('open', open);
+  drawer.inert = !open;
+  burger.setAttribute('aria-expanded', open);
+  document.body.style.overflow = open ? 'hidden' : '';
+}
+burger.addEventListener('click', () => menu(true));
+drawer.addEventListener('click', e => { if (e.target.closest('a,.close')) menu(false); });
+addEventListener('keydown', e => { if (e.key === 'Escape') menu(false); });
+
+/* ----- Carrossel do hero (avanço só pelas setas ou gesto) ----- */
+const slides = $$('.slide');
+let index = 0;
+function go(step){
+  index = (index + step + slides.length) % slides.length;
+  slides.forEach((s, i) => { s.classList.toggle('on', i === index); s.inert = i !== index; });
+  $('#cur').textContent = '0' + (index + 1);
+}
+$('.prev').addEventListener('click', () => go(-1));
+$('.next').addEventListener('click', () => go(1));
+let startX = null;
+$('.hero').addEventListener('touchstart', e => startX = e.touches[0].clientX, {passive:true});
+$('.hero').addEventListener('touchend', e => {
+  const dx = e.changedTouches[0].clientX - startX;
+  if (Math.abs(dx) > 60) go(dx < 0 ? 1 : -1);
+}, {passive:true});
+
+/* ----- Header, botão flutuante e entrada suave ----- */
+function onScroll(){
+  $('#header').classList.toggle('solid', scrollY > 40);
+  document.body.classList.toggle('at-hero', scrollY < innerHeight * .6);
+}
+addEventListener('scroll', onScroll, {passive:true});
+onScroll();
+
+const io = new IntersectionObserver(list => list.forEach(x => {
+  if (x.isIntersecting) { x.target.classList.add('seen'); io.unobserve(x.target); }
+}), {threshold:.12});
+$$('.reveal').forEach(el => io.observe(el));
+
+/* ----- Hover magnético ----- */
+if (matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matches) {
+  $$('.magnetic').forEach(el => {
+    el.addEventListener('mousemove', e => {
+      const r = el.getBoundingClientRect();
+      el.style.transform = `translate(${(e.clientX - r.left - r.width/2) * .18}px, ${(e.clientY - r.top - r.height/2) * .28}px)`;
+    });
+    el.addEventListener('mouseleave', () => el.style.transform = '');
+  });
+}
+</script>
+</body>
+</html>
