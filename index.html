@@ -185,6 +185,11 @@ footer nav a:hover{color:var(--gold2)}
 footer .legal{font-size:.75rem;color:var(--muted)}
 footer .legal strong{display:block;font:italic 400 1.15rem var(--display);color:var(--ivory)}
 
+.social{grid-column:1/-1;justify-self:center;display:flex;gap:18px}
+.social a{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);color:var(--gold);transition:.35s var(--ease)}
+.social a:hover{background:var(--gold);border-color:var(--gold);color:var(--bg);transform:translateY(-3px)}
+.social svg{width:22px;height:22px}
+
 .float{position:fixed;right:22px;bottom:22px;z-index:45;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--gold);color:var(--gold2);background:rgba(12,10,8,.85);backdrop-filter:blur(10px);transition:.35s var(--ease)}
 .float:hover{background:var(--gold);color:var(--bg)}
 .float svg{width:24px;height:24px}
@@ -399,6 +404,10 @@ dialog.gallery{width:min(1100px,94vw)}
   <a class="brand" href="#inicio"><img src="assets/abelha.png" alt="" width="48" height="46"><span>SAN’ MIELLE</span></a>
   <div class="legal"><strong>Aprecie com moderação.</strong>Venda proibida para menores de 18 anos.<br>Bahia, Brasil</div>
   <nav aria-label="Rodapé"><a href="#shop">Shop</a><a href="#historia">Nossa História</a><a href="#processo">Hidromelaria</a><a href="#comprar">Comprar</a></nav>
+  <div class="social">
+    <a href="https://www.facebook.com/sanmiellehidromel/" target="_blank" rel="noopener noreferrer" aria-label="San' Mielle no Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 22v-8.2h2.8l.4-3.2h-3.2V8.5c0-.9.3-1.6 1.6-1.6h1.7V4.1c-.3 0-1.300-.1-2.5-.1-2.5 0-4.1 1.5-4.1 4.2v2.4H7.4v3.2h2.8V22z"/></svg></a>
+    <a href="https://www.instagram.com/sanmiellehidromel?igsh=dWxiZGI0enZhMm9s&amp;utm_source=qr" target="_blank" rel="noopener noreferrer" aria-label="San' Mielle no Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.2" cy="6.8" r="1.2" fill="currentColor" stroke="none"/></svg></a>
+  </div>
 </footer>
 
 <a class="float" href="https://api.whatsapp.com/send?phone=5575991711509" target="_blank" rel="noopener noreferrer" aria-label="Falar no WhatsApp"><svg class="i" aria-hidden="true"><use href="#wpp"/></svg></a>
